@@ -3,40 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Metal Mysteries: A Chemistry Exploration Game</title>
+    <title>Chemical Quest Game</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
-        h1 { color: #333; }
-        .game-container { max-width: 800px; margin: 0 auto; padding: 20px; background: #fff; border-radius: 5px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
-        .interactive { background: #e0e0e0; padding: 10px; border-radius: 5px; }
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; }
+        .container { width: 80%; margin: auto; overflow: hidden; }
+        header { background: #35424a; color: #ffffff; padding: 10px 0; text-align: center; }
+        button { padding: 10px; margin: 5px; }
     </style>
 </head>
 <body>
-    <div class="game-container">
-        <h1>Welcome to Metal Mysteries!</h1>
-        <p>Join us on a thrilling adventure to uncover the secrets of metals and their compounds. Explore sodium, aluminum, and iron through interactive gameplay, educational content, and RPG-style quests.</p>
-        <div class="interactive">
-            <h2>Choose Your Quest:</h2>
-            <button onclick="playQuest('sodium')">Sodium Saga</button>
-            <button onclick="playQuest('aluminum')">Aluminum Adventure</button>
-            <button onclick="playQuest('iron')">Iron Investigation</button>
+    <header>
+        <h1>Chemical Quest: Explore Sodium, Aluminum, and Iron</h1>
+    </header>
+    <div class="container">
+        <h2>Welcome to the Chemical Quest Game!</h2>
+        <p>Collect information on three metals - Sodium, Aluminum, and Iron along with their compounds and reactions.</p>
+        <h3>Sodium</h3>
+        <button onclick="showSodium()">Learn about Sodium</button>
+        <div id="sodium-info" style="display: none;">
+            <p>Sodium (Na) is a soft, silvery-white, metallic element. It is highly reactive, especially with water.</p>
+            <p>Common compounds: Sodium Chloride (NaCl), Sodium Bicarbonate (NaHCO3).</p>
+        </div>
+        <h3>Aluminum</h3>
+        <button onclick="showAluminum()">Learn about Aluminum</button>
+        <div id="aluminum-info" style="display: none;">
+            <p>Aluminum (Al) is a lightweight, silvery-white metal. It is known for its resistance to corrosion.</p>
+            <p>Common compounds: Aluminum Oxide (Al2O3), Aluminum Sulfate (Al2(SO4)3).</p>
+        </div>
+        <h3>Iron</h3>
+        <button onclick="showIron()">Learn about Iron</button>
+        <div id="iron-info" style="display: none;">
+            <p>Iron (Fe) is a strong, lustrous metal. It is essential for the production of steel.</p>
+            <p>Common compounds: Iron Oxide (Fe2O3), Iron Sulfide (FeS).</p>
         </div>
     </div>
     <script>
-        function playQuest(metal) {
-            switch(metal) {
-                case 'sodium':
-                    alert('You have chosen the Sodium Saga! Discover the wonders of sodium compounds.');
-                    break;
-                case 'aluminum':
-                    alert('You have chosen the Aluminum Adventure! Unravel the mysteries of aluminum.');
-                    break;
-                case 'iron':
-                    alert('You have chosen the Iron Investigation! Explore the world of iron compounds.');
-                    break;
-                default:
-                    alert('Invalid choice!');
-            }
+        function showSodium() {
+            document.getElementById('sodium-info').style.display = 'block';
+        }
+        function showAluminum() {
+            document.getElementById('aluminum-info').style.display = 'block';
+        }
+        function showIron() {
+            document.getElementById('iron-info').style.display = 'block';
         }
     </script>
 </body>
