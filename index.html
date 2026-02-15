@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metal Mysteries: A Chemistry Exploration Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        .game-container { max-width: 800px; margin: 0 auto; padding: 20px; background: #fff; border-radius: 5px; box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); }
+        .interactive { background: #e0e0e0; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Welcome to Metal Mysteries!</h1>
+        <p>Join us on a thrilling adventure to uncover the secrets of metals and their compounds. Explore sodium, aluminum, and iron through interactive gameplay, educational content, and RPG-style quests.</p>
+        <div class="interactive">
+            <h2>Choose Your Quest:</h2>
+            <button onclick="playQuest('sodium')">Sodium Saga</button>
+            <button onclick="playQuest('aluminum')">Aluminum Adventure</button>
+            <button onclick="playQuest('iron')">Iron Investigation</button>
+        </div>
+    </div>
+    <script>
+        function playQuest(metal) {
+            switch(metal) {
+                case 'sodium':
+                    alert('You have chosen the Sodium Saga! Discover the wonders of sodium compounds.');
+                    break;
+                case 'aluminum':
+                    alert('You have chosen the Aluminum Adventure! Unravel the mysteries of aluminum.');
+                    break;
+                case 'iron':
+                    alert('You have chosen the Iron Investigation! Explore the world of iron compounds.');
+                    break;
+                default:
+                    alert('Invalid choice!');
+            }
+        }
+    </script>
+</body>
+</html>
