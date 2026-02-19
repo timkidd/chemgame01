@@ -1,0 +1,370 @@
+/* ============================================
+   3D 翻卡动画系统
+   ============================================ */
+
+/* 3D 场景容器 */
+.card-scene {
+  width: 100%;
+  max-width: 520px;
+  min-height: 300px;
+  margin: 0 auto;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+/* 卡片主体 */
+.card-body {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  transition: transform 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  cursor: pointer;
+  will-change: transform;
+}
+
+/* 翻转状态 */
+.card-body.is-flipped {
+  transform: rotateY(180deg);
+}
+
+/* 卡片两面共用样式 */
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 300px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 20px;
+  overflow-y: auto;
+  padding: 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 正面样式 */
+.card-face--front {
+  background: linear-gradient(145deg, #ffffff 0%, #f0f4ff 50%, #e8ecff 100%);
+  color: #1a237e;
+  box-shadow:
+    0 10px 40px rgba(26,35,126,0.12),
+    0 2px 8px rgba(26,35,126,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  border: 1px solid rgba(26,35,126,0.08);
+}
+
+body.dark .card-face--front {
+  background: linear-gradient(145deg, #1e1e32 0%, #252545 50%, #2a2a50 100%);
+  color: #c5cae9;
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.3),
+    0 2px 8px rgba(0,0,0,0.2);
+  border: 1px solid rgba(57,73,171,0.2);
+}
+
+/* 背面样式 */
+.card-face--back {
+  background: linear-gradient(145deg, #1a237e 0%, #283593 50%, #1a237e 100%);
+  color: #ffffff;
+  transform: rotateY(180deg);
+  box-shadow:
+    0 10px 40px rgba(26,35,126,0.25),
+    0 2px 8px rgba(26,35,126,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+body.dark .card-face--back {
+  background: linear-gradient(145deg, #283593 0%, #3949ab 50%, #283593 100%);
+}
+
+/* === 卡片正面内容 === */
+
+/* 类型标签 */
+.card-type-badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 12px;
+  border-radius: 12px;
+  background: rgba(26,35,126,0.1);
+  color: #3949ab;
+  margin-bottom: 16px;
+  align-self: flex-start;
+}
+
+body.dark .card-type-badge {
+  background: rgba(57,73,171,0.2);
+  color: #8c9eff;
+}
+
+/* 问题区 */
+.card-question {
+  flex: 1;
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+.card-question p {
+  margin-bottom: 8px;
+}
+
+/* 提示区 */
+.card-hint {
+  margin-top: 16px;
+}
+
+.hint-toggle {
+  background: none;
+  border: 1px dashed rgba(26,35,126,0.3);
+  color: #3949ab;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.hint-toggle:hover {
+  background: rgba(26,35,126,0.05);
+  border-color: rgba(26,35,126,0.5);
+}
+
+body.dark .hint-toggle {
+  color: #8c9eff;
+  border-color: rgba(140,158,255,0.3);
+}
+
+.hint-text {
+  font-size: 14px;
+  color: #5c6bc0;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: rgba(26,35,126,0.04);
+  border-radius: 6px;
+  display: none;
+  line-height: 1.6;
+}
+
+.hint-text.show {
+  display: block;
+  animation: hintIn 0.3s ease;
+}
+
+body.dark .hint-text {
+  color: #9fa8da;
+  background: rgba(57,73,171,0.1);
+}
+
+@keyframes hintIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 翻转提示 */
+.card-tap-hint {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(26,35,126,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+body.dark .card-tap-hint {
+  color: rgba(140,158,255,0.35);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* === 卡片背面内容 === */
+
+.card-answer-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 12px;
+}
+
+.card-answer {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.card-formula {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 8px;
+  font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.card-formula:empty {
+  display: none;
+}
+
+/* === 入场动画 === */
+.card-body.card-enter {
+  animation: cardEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardEnter {
+  0% {
+    transform: translateX(80px) rotateY(-12deg) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* 已翻转状态的入场 */
+.card-body.is-flipped.card-enter {
+  animation: cardEnterFlipped 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardEnterFlipped {
+  0% {
+    transform: translateX(80px) rotateY(168deg) scale(0.95);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotateY(180deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* === 出场动画 - 记住了（向右飞走）=== */
+.card-body.exit-right {
+  animation: exitRight 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes exitRight {
+  0% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: translateX(120%) rotateY(200deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* === 出场动画 - 没记住（向左飞走）=== */
+.card-body.exit-left {
+  animation: exitLeft 0.4s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes exitLeft {
+  0% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: translateX(-120%) rotateY(160deg) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* === 粒子效果（记住了时的绿色闪光） === */
+.card-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.card-scene.flash-green::after {
+  background: radial-gradient(circle at center, rgba(0,200,83,0.2) 0%, transparent 70%);
+  opacity: 1;
+  animation: flashFade 0.6s ease-out forwards;
+}
+
+.card-scene.flash-red::after {
+  background: radial-gradient(circle at center, rgba(255,87,34,0.2) 0%, transparent 70%);
+  opacity: 1;
+  animation: flashFade 0.6s ease-out forwards;
+}
+
+@keyframes flashFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* === 响应式 === */
+@media (max-width: 640px) {
+  .card-scene {
+    min-height: 260px;
+  }
+
+  .card-body {
+    min-height: 260px;
+  }
+
+  .card-face {
+    min-height: 260px;
+    padding: 20px;
+  }
+
+  .card-question {
+    font-size: 15px;
+  }
+
+  .card-answer {
+    font-size: 14px;
+  }
+}
+
+/* === 化学公式相关样式 === */
+.card-answer sub,
+.card-question sub,
+.tip-body sub {
+  font-size: 0.75em;
+  vertical-align: sub;
+}
+
+.card-answer sup,
+.card-question sup,
+.tip-body sup {
+  font-size: 0.75em;
+  vertical-align: super;
+}
+
+/* 反应条件标注 */
+.reaction-condition {
+  font-size: 0.85em;
+  position: relative;
+  top: -0.5em;
+  margin: 0 2px;
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* 反应箭头 */
+.arrow {
+  margin: 0 4px;
+  font-weight: normal;
+}

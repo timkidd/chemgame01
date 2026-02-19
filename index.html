@@ -1,52 +1,230 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chemical Quest Game</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; }
-        .container { width: 80%; margin: auto; overflow: hidden; }
-        header { background: #35424a; color: #ffffff; padding: 10px 0; text-align: center; }
-        button { padding: 10px; margin: 5px; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>上海高中化学闪卡记忆</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/card-flip.css">
 </head>
 <body>
-    <header>
-        <h1>Chemical Quest: Explore Sodium, Aluminum, and Iron</h1>
-    </header>
-    <div class="container">
-        <h2>Welcome to the Chemical Quest Game!</h2>
-        <p>Collect information on three metals - Sodium, Aluminum, and Iron along with their compounds and reactions.</p>
-        <h3>Sodium</h3>
-        <button onclick="showSodium()">Learn about Sodium</button>
-        <div id="sodium-info" style="display: none;">
-            <p>Sodium (Na) is a soft, silvery-white, metallic element. It is highly reactive, especially with water.</p>
-            <p>Common compounds: Sodium Chloride (NaCl), Sodium Bicarbonate (NaHCO3).</p>
-        </div>
-        <h3>Aluminum</h3>
-        <button onclick="showAluminum()">Learn about Aluminum</button>
-        <div id="aluminum-info" style="display: none;">
-            <p>Aluminum (Al) is a lightweight, silvery-white metal. It is known for its resistance to corrosion.</p>
-            <p>Common compounds: Aluminum Oxide (Al2O3), Aluminum Sulfate (Al2(SO4)3).</p>
-        </div>
-        <h3>Iron</h3>
-        <button onclick="showIron()">Learn about Iron</button>
-        <div id="iron-info" style="display: none;">
-            <p>Iron (Fe) is a strong, lustrous metal. It is essential for the production of steel.</p>
-            <p>Common compounds: Iron Oxide (Fe2O3), Iron Sulfide (FeS).</p>
-        </div>
+  <!-- 固定顶栏 -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo">&#9883;</span>
+      <h1>化学闪卡记忆</h1>
     </div>
-    <script>
-        function showSodium() {
-            document.getElementById('sodium-info').style.display = 'block';
-        }
-        function showAluminum() {
-            document.getElementById('aluminum-info').style.display = 'block';
-        }
-        function showIron() {
-            document.getElementById('iron-info').style.display = 'block';
-        }
-    </script>
+    <div class="header-right">
+      <button class="btn-icon" id="btnStats" title="学习统计">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/>
+        </svg>
+      </button>
+      <button class="btn-icon" id="btnDarkMode" title="深色模式">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ========== 视图1: 筛选页 ========== -->
+    <section id="filterView" class="view active">
+      <div class="view-header">
+        <h2>选择学习范围</h2>
+        <p class="subtitle">按学期、章节或知识点筛选卡片</p>
+      </div>
+
+      <div class="filter-panel">
+        <!-- 学期筛选 -->
+        <div class="filter-column">
+          <div class="filter-title">
+            <span>学期</span>
+            <button class="btn-tiny" data-action="select-all" data-target="semester">全选</button>
+          </div>
+          <div class="filter-list" id="semesterFilter"></div>
+        </div>
+
+        <!-- 章节筛选 -->
+        <div class="filter-column">
+          <div class="filter-title">
+            <span>教材章节</span>
+            <button class="btn-tiny" data-action="select-all" data-target="chapter">全选</button>
+          </div>
+          <div class="filter-list" id="chapterFilter">
+            <div class="filter-placeholder">请先选择学期</div>
+          </div>
+        </div>
+
+        <!-- 知识点筛选 -->
+        <div class="filter-column">
+          <div class="filter-title">
+            <span>知识点</span>
+            <button class="btn-tiny" data-action="select-all" data-target="kp">全选</button>
+          </div>
+          <div class="filter-list" id="kpFilter">
+            <div class="filter-placeholder">请先选择章节</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <div class="card-count" id="cardCount">
+          <span class="count-number">0</span>
+          <span class="count-label">张卡片</span>
+        </div>
+        <button id="btnStartStudy" class="btn-primary btn-large" disabled>
+          开始学习
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 视图2: 卡片学习页 ========== -->
+    <section id="cardView" class="view">
+      <div class="card-view-header">
+        <button id="btnExitStudy" class="btn-ghost" title="退出学习">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+          退出
+        </button>
+        <div class="kp-tag" id="currentKpTag"></div>
+        <div class="card-counter" id="cardCounter">0 / 0</div>
+      </div>
+
+      <!-- 进度条 -->
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- 3D 卡片区域 -->
+      <div class="card-scene" id="cardScene">
+        <div class="card-body" id="cardBody">
+          <div class="card-face card-face--front" id="cardFront">
+            <div class="card-type-badge" id="cardTypeBadge"></div>
+            <div class="card-question" id="cardQuestion"></div>
+            <div class="card-hint" id="cardHint">
+              <button class="hint-toggle" id="hintToggle">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.5"/>
+                </svg>
+                提示
+              </button>
+              <p class="hint-text" id="hintText"></p>
+            </div>
+            <div class="card-tap-hint">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/>
+              </svg>
+              点击翻转查看答案
+            </div>
+          </div>
+          <div class="card-face card-face--back" id="cardBack">
+            <div class="card-answer-label">答案</div>
+            <div class="card-answer" id="cardAnswer"></div>
+            <div class="card-formula" id="cardFormula"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作按钮（翻转后显示） -->
+      <div class="card-actions" id="cardActions">
+        <button id="btnForgotten" class="btn-action btn-forget">
+          <span class="btn-action-icon">&#10007;</span>
+          <span>没记住</span>
+        </button>
+        <button id="btnRemembered" class="btn-action btn-remember">
+          <span class="btn-action-icon">&#10003;</span>
+          <span>记住了</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 视图3: 记忆提示页 ========== -->
+    <section id="tipView" class="view">
+      <div class="tip-card">
+        <div class="tip-header">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 18h6M10 22h4M12 2a7 7 0 0 1 4 12.9V17H8v-2.1A7 7 0 0 1 12 2z"/>
+          </svg>
+          <h3>记忆要点</h3>
+        </div>
+        <div class="tip-body" id="tipContent"></div>
+        <div class="tip-formula" id="tipFormula"></div>
+      </div>
+      <button id="btnContinuePractice" class="btn-primary btn-large">
+        继续练习同一知识点
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ========== 视图4: 学习报告页 ========== -->
+    <section id="reportView" class="view">
+      <div class="report-header">
+        <div class="report-emoji">&#127942;</div>
+        <h2>学习完成！</h2>
+      </div>
+
+      <div class="report-stats">
+        <div class="stat-card stat-total">
+          <div class="stat-number" id="statTotal">0</div>
+          <div class="stat-label">总计</div>
+        </div>
+        <div class="stat-card stat-remembered">
+          <div class="stat-number" id="statRemembered">0</div>
+          <div class="stat-label">记住了</div>
+        </div>
+        <div class="stat-card stat-forgotten">
+          <div class="stat-number" id="statForgotten">0</div>
+          <div class="stat-label">没记住</div>
+        </div>
+        <div class="stat-card stat-accuracy">
+          <div class="stat-number" id="statAccuracy">0%</div>
+          <div class="stat-label">正确率</div>
+        </div>
+      </div>
+
+      <div class="report-weak" id="reportWeak" style="display:none;">
+        <h3>薄弱知识点</h3>
+        <ul id="weakList"></ul>
+      </div>
+
+      <div class="report-actions">
+        <button id="btnReviewWeak" class="btn-primary btn-large" style="display:none;">
+          复习薄弱项
+        </button>
+        <button id="btnBackHome" class="btn-secondary btn-large">
+          返回首页
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== 统计弹窗 ========== -->
+    <div class="modal-overlay" id="statsModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>学习统计</h3>
+          <button class="btn-icon modal-close" id="btnCloseStats">&times;</button>
+        </div>
+        <div class="modal-body" id="statsContent">
+          <div class="stats-empty">暂无学习记录，开始学习后这里会显示你的进度。</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- JS 加载顺序 -->
+  <script src="data/chemistry-data.js"></script>
+  <script src="js/data-loader.js"></script>
+  <script src="js/card-engine.js"></script>
+  <script src="js/review-logic.js"></script>
+  <script src="js/filter-ui.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
